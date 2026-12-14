@@ -65,19 +65,33 @@ An ADF test (`dfuller`) is run on the `pch_` variables to check stationarity.
 
 Each policy variable is instrumented with its own first lag, to isolate variation driven by past policy decisions rather than contemporaneous output or money demand.
 
-$$
-\text{pch\_REALGDP}_t = \alpha_0 + \alpha_1\,\text{pch\_REALGOVEXP}^{Instrumented}_t + \alpha_2\,\text{pch\_REALOPEC}_t + \epsilon_{IS} \tag{1}
-$$
+**Equation (1): IS framework**
 
-$$
-\text{pch\_REALM3}_t = \beta_0 + \beta_1\,\text{pch\_REALREPO}^{Instrumented}_t + \beta_2\,\text{pch\_REALOPEC}_t + \epsilon_{LM} \tag{2}
-$$
+```math
+\text{pch\_REALGDP}_t = \alpha_0 + \alpha_1\,\text{pch\_REALGOVEXP}^{\text{Instrumented}}_t + \alpha_2\,\text{pch\_REALOPEC}_t + \epsilon_{IS}
+```
+
+**Equation (2): LM framework**
+
+```math
+\text{pch\_REALM3}_t = \beta_0 + \beta_1\,\text{pch\_REALREPO}^{\text{Instrumented}}_t + \beta_2\,\text{pch\_REALOPEC}_t + \epsilon_{LM}
+```
 
 ### Step 2: VARX
 
-$$
-\mathbf{Y}_t = \mathbf{C} + \mathbf{A}_1\mathbf{Y}_{t-1} + \mathbf{A}_2\mathbf{Y}_{t-2} + \mathbf{B}_0\mathbf{X}_t + \mathbf{e}_t \tag{3}
-$$
+**Equation (3): general form**
+
+```math
+\mathbf{Y}_t = \mathbf{C} + \mathbf{A}_1\mathbf{Y}_{t-1} + \mathbf{A}_2\mathbf{Y}_{t-2} + \mathbf{B}_0\mathbf{X}_t + \mathbf{e}_t
+```
+
+where
+
+```math
+\mathbf{Y}_t = \begin{bmatrix} \text{pch\_REALGDP}_t \\ \text{pch\_REALGOVEXP}_t \\ \text{pch\_REALREPO}_t \end{bmatrix}
+\qquad \text{and} \qquad
+\mathbf{X}_t = \begin{bmatrix} \text{pch\_REALOPEC}_t \\ \text{L1\_pch\_REALOPEC}_t \end{bmatrix}
+```
 
 - **Endogenous (Y):** `pch_REALGDP`, `pch_REALGOVEXP`, `pch_REALREPO`
 - **Exogenous (X):** `pch_REALOPEC` and its first lag
@@ -163,7 +177,3 @@ Project for **ECO511: Intermediate Macroeconomics** (M.S. Economics 2025–27), 
 - Reserve Bank of India (2025). Consumer price index; major heads of expenditure of the Central Government; reserve money.
 - World Bank (2025). Inflation, GDP deflator (annual %), India.
 - r-econometrics (2018). [An introduction to vector autoregression (VAR)](https://www.r-econometrics.com/timeseries/varintro/).
-
-## License
-
-*Add a license of your choice (e.g., MIT for code, CC BY 4.0 for the report). Note that Bloomberg-sourced data may carry redistribution restrictions.*
