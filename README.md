@@ -4,8 +4,6 @@
 
 This repository contains the data, Stata code, and write-ups for an empirical study that combines a **Two-Stage Least Squares (2SLS)** IS–LM analysis with a **Vector Autoregression with Exogenous variables (VARX)** to estimate how government expenditure and repo rate shocks affect India's Real GDP growth.
 
-📄 Web article: [Effects of Monetary and Fiscal Policy on India's GDP](https://sites.google.com/view/srijayalakshmi/academic-projects/effects-of-monetary-and-fiscal-policy-on-indias-gdp)
-
 ---
 
 ## Research Question
